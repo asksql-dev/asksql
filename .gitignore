@@ -1,0 +1,41 @@
+# Keys (keep example files, exclude real credentials)
+keys/*
+!keys/*.example.json
+
+# Dependencies
+node_modules
+
+# Build outputs
+dist
+*.tsbuildinfo
+
+# Environment
+.env
+.env.local
+.env.connectors
+.env copy.connectors
+
+# Turbo
+.turbo
+
+# IDE
+.vscode
+.idea
+*.swp
+*.swo
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Test
+coverage
+test_results
+ToDos
+
+# Drizzle (keep meta for migration tracking)
+
+# Cache
+.asksql/
+
+debug

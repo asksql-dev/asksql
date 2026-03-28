@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 52 30">
+  <!-- SQL text -->
+  <text x="0" y="28" font-family="system-ui, Arial" font-size="28" font-weight="700" fill="#333">SQL</text>
+  <!-- Magnifying glass circle on top of the L -->
+  <circle cx="43" cy="2" r="9" fill="none" stroke="#333" stroke-width="2.5"/>
+</svg>

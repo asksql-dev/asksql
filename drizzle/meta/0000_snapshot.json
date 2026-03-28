@@ -1,0 +1,4208 @@
+{
+  "id": "edc2bce0-bbe6-43e8-8080-591103434997",
+  "prevId": "00000000-0000-0000-0000-000000000000",
+  "version": "7",
+  "dialect": "postgresql",
+  "tables": {
+    "ask.ask_abbreviation": {
+      "name": "ask_abbreviation",
+      "schema": "ask",
+      "columns": {
+        "abbreviation_id": {
+          "name": "abbreviation_id",
+          "type": "bigserial",
+          "primaryKey": true,
+          "notNull": true
+        },
+        "industry_sector_id": {
+          "name": "industry_sector_id",
+          "type": "bigint",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "canonical_word": {
+          "name": "canonical_word",
+          "type": "varchar(100)",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "abbreviation_text": {
+          "name": "abbreviation_text",
+          "type": "varchar(50)",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "is_active": {
+          "name": "is_active",
+          "type": "char(1)",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "'Y'"
+        },
+        "created_at": {
+          "name": "created_at",
+          "type": "timestamp with time zone",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "now()"
+        },
+        "created_by": {
+          "name": "created_by",
+          "type": "varchar(100)",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "'SYSTEM'"
+        },
+        "updated_at": {
+          "name": "updated_at",
+          "type": "timestamp with time zone",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "now()"
+        },
+        "updated_by": {
+          "name": "updated_by",
+          "type": "varchar(100)",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "'SYSTEM'"
+        }
+      },
+      "indexes": {
+        "abbr_sector_idx": {
+          "name": "abbr_sector_idx",
+          "columns": [
+            {
+              "expression": "industry_sector_id",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            }
+          ],
+          "isUnique": false,
+          "concurrently": false,
+          "method": "btree",
+          "with": {}
+        },
+        "abbr_sector_word_text_uniq": {
+          "name": "abbr_sector_word_text_uniq",
+          "columns": [
+            {
+              "expression": "industry_sector_id",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            },
+            {
+              "expression": "canonical_word",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            },
+            {
+              "expression": "abbreviation_text",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            }
+          ],
+          "isUnique": true,
+          "concurrently": false,
+          "method": "btree",
+          "with": {}
+        },
+        "abbr_word_idx": {
+          "name": "abbr_word_idx",
+          "columns": [
+            {
+              "expression": "canonical_word",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            }
+          ],
+          "isUnique": false,
+          "concurrently": false,
+          "method": "btree",
+          "with": {}
+        }
+      },
+      "foreignKeys": {
+        "ask_abbreviation_industry_sector_id_ask_industry_sector_industry_sector_id_fk": {
+          "name": "ask_abbreviation_industry_sector_id_ask_industry_sector_industry_sector_id_fk",
+          "tableFrom": "ask_abbreviation",
+          "tableTo": "ask_industry_sector",
+          "schemaTo": "ask",
+          "columnsFrom": [
+            "industry_sector_id"
+          ],
+          "columnsTo": [
+            "industry_sector_id"
+          ],
+          "onDelete": "no action",
+          "onUpdate": "no action"
+        }
+      },
+      "compositePrimaryKeys": {},
+      "uniqueConstraints": {},
+      "policies": {},
+      "checkConstraints": {},
+      "isRLSEnabled": false
+    },
+    "ask.ask_abbreviation_learned": {
+      "name": "ask_abbreviation_learned",
+      "schema": "ask",
+      "columns": {
+        "abbreviation_learned_id": {
+          "name": "abbreviation_learned_id",
+          "type": "bigserial",
+          "primaryKey": true,
+          "notNull": true
+        },
+        "connector_id": {
+          "name": "connector_id",
+          "type": "bigint",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "natural_word": {
+          "name": "natural_word",
+          "type": "varchar(100)",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "db_token": {
+          "name": "db_token",
+          "type": "varchar(100)",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "alpha": {
+          "name": "alpha",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": true,
+          "default": 1
+        },
+        "beta": {
+          "name": "beta",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": true,
+          "default": 1
+        },
+        "confidence": {
+          "name": "confidence",
+          "type": "varchar(10)",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "evidence_count": {
+          "name": "evidence_count",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": true,
+          "default": 0
+        },
+        "source": {
+          "name": "source",
+          "type": "varchar(20)",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "'implicit'"
+        },
+        "first_seen_at": {
+          "name": "first_seen_at",
+          "type": "timestamp with time zone",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "now()"
+        },
+        "last_updated_at": {
+          "name": "last_updated_at",
+          "type": "timestamp with time zone",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "now()"
+        },
+        "is_active": {
+          "name": "is_active",
+          "type": "char(1)",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "'Y'"
+        },
+        "created_at": {
+          "name": "created_at",
+          "type": "timestamp with time zone",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "now()"
+        },
+        "created_by": {
+          "name": "created_by",
+          "type": "varchar(100)",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "'SYSTEM'"
+        },
+        "updated_at": {
+          "name": "updated_at",
+          "type": "timestamp with time zone",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "now()"
+        },
+        "updated_by": {
+          "name": "updated_by",
+          "type": "varchar(100)",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "'SYSTEM'"
+        }
+      },
+      "indexes": {
+        "abbr_learned_connector_idx": {
+          "name": "abbr_learned_connector_idx",
+          "columns": [
+            {
+              "expression": "connector_id",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            }
+          ],
+          "isUnique": false,
+          "concurrently": false,
+          "method": "btree",
+          "with": {}
+        },
+        "abbr_learned_connector_word_token_uniq": {
+          "name": "abbr_learned_connector_word_token_uniq",
+          "columns": [
+            {
+              "expression": "connector_id",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            },
+            {
+              "expression": "natural_word",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            },
+            {
+              "expression": "db_token",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            }
+          ],
+          "isUnique": true,
+          "concurrently": false,
+          "method": "btree",
+          "with": {}
+        },
+        "abbr_learned_confidence_idx": {
+          "name": "abbr_learned_confidence_idx",
+          "columns": [
+            {
+              "expression": "confidence",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            }
+          ],
+          "isUnique": false,
+          "concurrently": false,
+          "method": "btree",
+          "with": {}
+        }
+      },
+      "foreignKeys": {
+        "ask_abbreviation_learned_connector_id_ask_connector_connector_id_fk": {
+          "name": "ask_abbreviation_learned_connector_id_ask_connector_connector_id_fk",
+          "tableFrom": "ask_abbreviation_learned",
+          "tableTo": "ask_connector",
+          "schemaTo": "ask",
+          "columnsFrom": [
+            "connector_id"
+          ],
+          "columnsTo": [
+            "connector_id"
+          ],
+          "onDelete": "no action",
+          "onUpdate": "no action"
+        }
+      },
+      "compositePrimaryKeys": {},
+      "uniqueConstraints": {},
+      "policies": {},
+      "checkConstraints": {},
+      "isRLSEnabled": false
+    },
+    "ask.ask_catalog_column": {
+      "name": "ask_catalog_column",
+      "schema": "ask",
+      "columns": {
+        "catalog_column_id": {
+          "name": "catalog_column_id",
+          "type": "bigserial",
+          "primaryKey": true,
+          "notNull": true
+        },
+        "catalog_table_id": {
+          "name": "catalog_table_id",
+          "type": "bigint",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "column_name": {
+          "name": "column_name",
+          "type": "varchar(255)",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "ordinal_position": {
+          "name": "ordinal_position",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "data_type": {
+          "name": "data_type",
+          "type": "varchar(100)",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "full_data_type": {
+          "name": "full_data_type",
+          "type": "varchar(255)",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "is_nullable": {
+          "name": "is_nullable",
+          "type": "char(1)",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "'Y'"
+        },
+        "column_default": {
+          "name": "column_default",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "character_max_length": {
+          "name": "character_max_length",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "numeric_precision": {
+          "name": "numeric_precision",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "numeric_scale": {
+          "name": "numeric_scale",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "column_comment": {
+          "name": "column_comment",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "is_pk": {
+          "name": "is_pk",
+          "type": "char(1)",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "'N'"
+        },
+        "is_auto_increment": {
+          "name": "is_auto_increment",
+          "type": "char(1)",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "'N'"
+        },
+        "field_path": {
+          "name": "field_path",
+          "type": "varchar(500)",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "is_partition_col": {
+          "name": "is_partition_col",
+          "type": "char(1)",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "'N'"
+        },
+        "clustering_position": {
+          "name": "clustering_position",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "is_active": {
+          "name": "is_active",
+          "type": "char(1)",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "'Y'"
+        },
+        "created_at": {
+          "name": "created_at",
+          "type": "timestamp with time zone",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "now()"
+        },
+        "created_by": {
+          "name": "created_by",
+          "type": "varchar(100)",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "'SYSTEM'"
+        },
+        "updated_at": {
+          "name": "updated_at",
+          "type": "timestamp with time zone",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "now()"
+        },
+        "updated_by": {
+          "name": "updated_by",
+          "type": "varchar(100)",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "'SYSTEM'"
+        }
+      },
+      "indexes": {
+        "cat_col_table_idx": {
+          "name": "cat_col_table_idx",
+          "columns": [
+            {
+              "expression": "catalog_table_id",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            }
+          ],
+          "isUnique": false,
+          "concurrently": false,
+          "method": "btree",
+          "with": {}
+        },
+        "cat_col_table_name_uniq": {
+          "name": "cat_col_table_name_uniq",
+          "columns": [
+            {
+              "expression": "catalog_table_id",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            },
+            {
+              "expression": "column_name",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            }
+          ],
+          "isUnique": true,
+          "concurrently": false,
+          "method": "btree",
+          "with": {}
+        },
+        "cat_col_name_idx": {
+          "name": "cat_col_name_idx",
+          "columns": [
+            {
+              "expression": "column_name",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            }
+          ],
+          "isUnique": false,
+          "concurrently": false,
+          "method": "btree",
+          "with": {}
+        },
+        "cat_col_data_type_idx": {
+          "name": "cat_col_data_type_idx",
+          "columns": [
+            {
+              "expression": "data_type",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            }
+          ],
+          "isUnique": false,
+          "concurrently": false,
+          "method": "btree",
+          "with": {}
+        }
+      },
+      "foreignKeys": {
+        "ask_catalog_column_catalog_table_id_ask_catalog_table_catalog_table_id_fk": {
+          "name": "ask_catalog_column_catalog_table_id_ask_catalog_table_catalog_table_id_fk",
+          "tableFrom": "ask_catalog_column",
+          "tableTo": "ask_catalog_table",
+          "schemaTo": "ask",
+          "columnsFrom": [
+            "catalog_table_id"
+          ],
+          "columnsTo": [
+            "catalog_table_id"
+          ],
+          "onDelete": "no action",
+          "onUpdate": "no action"
+        }
+      },
+      "compositePrimaryKeys": {},
+      "uniqueConstraints": {},
+      "policies": {},
+      "checkConstraints": {},
+      "isRLSEnabled": false
+    },
+    "ask.ask_catalog_column_sample": {
+      "name": "ask_catalog_column_sample",
+      "schema": "ask",
+      "columns": {
+        "catalog_column_sample_id": {
+          "name": "catalog_column_sample_id",
+          "type": "bigserial",
+          "primaryKey": true,
+          "notNull": true
+        },
+        "catalog_column_id": {
+          "name": "catalog_column_id",
+          "type": "bigint",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "distinct_count": {
+          "name": "distinct_count",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "null_fraction": {
+          "name": "null_fraction",
+          "type": "varchar(10)",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "sample_values": {
+          "name": "sample_values",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "min_value": {
+          "name": "min_value",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "max_value": {
+          "name": "max_value",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "avg_length": {
+          "name": "avg_length",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "collected_at": {
+          "name": "collected_at",
+          "type": "timestamp with time zone",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "now()"
+        },
+        "created_at": {
+          "name": "created_at",
+          "type": "timestamp with time zone",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "now()"
+        },
+        "created_by": {
+          "name": "created_by",
+          "type": "varchar(100)",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "'SYSTEM'"
+        },
+        "updated_at": {
+          "name": "updated_at",
+          "type": "timestamp with time zone",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "now()"
+        },
+        "updated_by": {
+          "name": "updated_by",
+          "type": "varchar(100)",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "'SYSTEM'"
+        }
+      },
+      "indexes": {
+        "cat_col_sample_col_uniq": {
+          "name": "cat_col_sample_col_uniq",
+          "columns": [
+            {
+              "expression": "catalog_column_id",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            }
+          ],
+          "isUnique": true,
+          "concurrently": false,
+          "method": "btree",
+          "with": {}
+        }
+      },
+      "foreignKeys": {
+        "ask_catalog_column_sample_catalog_column_id_ask_catalog_column_catalog_column_id_fk": {
+          "name": "ask_catalog_column_sample_catalog_column_id_ask_catalog_column_catalog_column_id_fk",
+          "tableFrom": "ask_catalog_column_sample",
+          "tableTo": "ask_catalog_column",
+          "schemaTo": "ask",
+          "columnsFrom": [
+            "catalog_column_id"
+          ],
+          "columnsTo": [
+            "catalog_column_id"
+          ],
+          "onDelete": "no action",
+          "onUpdate": "no action"
+        }
+      },
+      "compositePrimaryKeys": {},
+      "uniqueConstraints": {},
+      "policies": {},
+      "checkConstraints": {},
+      "isRLSEnabled": false
+    },
+    "ask.ask_catalog_constraint": {
+      "name": "ask_catalog_constraint",
+      "schema": "ask",
+      "columns": {
+        "catalog_constraint_id": {
+          "name": "catalog_constraint_id",
+          "type": "bigserial",
+          "primaryKey": true,
+          "notNull": true
+        },
+        "catalog_table_id": {
+          "name": "catalog_table_id",
+          "type": "bigint",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "constraint_name": {
+          "name": "constraint_name",
+          "type": "varchar(255)",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "constraint_type": {
+          "name": "constraint_type",
+          "type": "varchar(10)",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "is_deferrable": {
+          "name": "is_deferrable",
+          "type": "char(1)",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "'N'"
+        },
+        "is_deferred": {
+          "name": "is_deferred",
+          "type": "char(1)",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "'N'"
+        },
+        "is_active": {
+          "name": "is_active",
+          "type": "char(1)",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "'Y'"
+        },
+        "created_at": {
+          "name": "created_at",
+          "type": "timestamp with time zone",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "now()"
+        },
+        "created_by": {
+          "name": "created_by",
+          "type": "varchar(100)",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "'SYSTEM'"
+        },
+        "updated_at": {
+          "name": "updated_at",
+          "type": "timestamp with time zone",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "now()"
+        },
+        "updated_by": {
+          "name": "updated_by",
+          "type": "varchar(100)",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "'SYSTEM'"
+        }
+      },
+      "indexes": {
+        "cat_constraint_table_idx": {
+          "name": "cat_constraint_table_idx",
+          "columns": [
+            {
+              "expression": "catalog_table_id",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            }
+          ],
+          "isUnique": false,
+          "concurrently": false,
+          "method": "btree",
+          "with": {}
+        },
+        "cat_constraint_table_name_uniq": {
+          "name": "cat_constraint_table_name_uniq",
+          "columns": [
+            {
+              "expression": "catalog_table_id",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            },
+            {
+              "expression": "constraint_name",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            }
+          ],
+          "isUnique": true,
+          "concurrently": false,
+          "method": "btree",
+          "with": {}
+        },
+        "cat_constraint_type_idx": {
+          "name": "cat_constraint_type_idx",
+          "columns": [
+            {
+              "expression": "constraint_type",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            }
+          ],
+          "isUnique": false,
+          "concurrently": false,
+          "method": "btree",
+          "with": {}
+        }
+      },
+      "foreignKeys": {
+        "ask_catalog_constraint_catalog_table_id_ask_catalog_table_catalog_table_id_fk": {
+          "name": "ask_catalog_constraint_catalog_table_id_ask_catalog_table_catalog_table_id_fk",
+          "tableFrom": "ask_catalog_constraint",
+          "tableTo": "ask_catalog_table",
+          "schemaTo": "ask",
+          "columnsFrom": [
+            "catalog_table_id"
+          ],
+          "columnsTo": [
+            "catalog_table_id"
+          ],
+          "onDelete": "no action",
+          "onUpdate": "no action"
+        }
+      },
+      "compositePrimaryKeys": {},
+      "uniqueConstraints": {},
+      "policies": {},
+      "checkConstraints": {},
+      "isRLSEnabled": false
+    },
+    "ask.ask_catalog_constraint_col": {
+      "name": "ask_catalog_constraint_col",
+      "schema": "ask",
+      "columns": {
+        "catalog_constraint_col_id": {
+          "name": "catalog_constraint_col_id",
+          "type": "bigserial",
+          "primaryKey": true,
+          "notNull": true
+        },
+        "catalog_constraint_id": {
+          "name": "catalog_constraint_id",
+          "type": "bigint",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "catalog_column_id": {
+          "name": "catalog_column_id",
+          "type": "bigint",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "ordinal_position": {
+          "name": "ordinal_position",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "created_at": {
+          "name": "created_at",
+          "type": "timestamp with time zone",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "now()"
+        },
+        "created_by": {
+          "name": "created_by",
+          "type": "varchar(100)",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "'SYSTEM'"
+        },
+        "updated_at": {
+          "name": "updated_at",
+          "type": "timestamp with time zone",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "now()"
+        },
+        "updated_by": {
+          "name": "updated_by",
+          "type": "varchar(100)",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "'SYSTEM'"
+        }
+      },
+      "indexes": {
+        "cat_con_col_constraint_idx": {
+          "name": "cat_con_col_constraint_idx",
+          "columns": [
+            {
+              "expression": "catalog_constraint_id",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            }
+          ],
+          "isUnique": false,
+          "concurrently": false,
+          "method": "btree",
+          "with": {}
+        },
+        "cat_con_col_column_idx": {
+          "name": "cat_con_col_column_idx",
+          "columns": [
+            {
+              "expression": "catalog_column_id",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            }
+          ],
+          "isUnique": false,
+          "concurrently": false,
+          "method": "btree",
+          "with": {}
+        }
+      },
+      "foreignKeys": {
+        "ask_catalog_constraint_col_catalog_constraint_id_ask_catalog_constraint_catalog_constraint_id_fk": {
+          "name": "ask_catalog_constraint_col_catalog_constraint_id_ask_catalog_constraint_catalog_constraint_id_fk",
+          "tableFrom": "ask_catalog_constraint_col",
+          "tableTo": "ask_catalog_constraint",
+          "schemaTo": "ask",
+          "columnsFrom": [
+            "catalog_constraint_id"
+          ],
+          "columnsTo": [
+            "catalog_constraint_id"
+          ],
+          "onDelete": "no action",
+          "onUpdate": "no action"
+        },
+        "ask_catalog_constraint_col_catalog_column_id_ask_catalog_column_catalog_column_id_fk": {
+          "name": "ask_catalog_constraint_col_catalog_column_id_ask_catalog_column_catalog_column_id_fk",
+          "tableFrom": "ask_catalog_constraint_col",
+          "tableTo": "ask_catalog_column",
+          "schemaTo": "ask",
+          "columnsFrom": [
+            "catalog_column_id"
+          ],
+          "columnsTo": [
+            "catalog_column_id"
+          ],
+          "onDelete": "no action",
+          "onUpdate": "no action"
+        }
+      },
+      "compositePrimaryKeys": {},
+      "uniqueConstraints": {},
+      "policies": {},
+      "checkConstraints": {},
+      "isRLSEnabled": false
+    },
+    "ask.ask_catalog_database": {
+      "name": "ask_catalog_database",
+      "schema": "ask",
+      "columns": {
+        "catalog_database_id": {
+          "name": "catalog_database_id",
+          "type": "bigserial",
+          "primaryKey": true,
+          "notNull": true
+        },
+        "connector_id": {
+          "name": "connector_id",
+          "type": "bigint",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "database_name": {
+          "name": "database_name",
+          "type": "varchar(255)",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "server_version": {
+          "name": "server_version",
+          "type": "varchar(500)",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "database_type": {
+          "name": "database_type",
+          "type": "varchar(50)",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "industry_sector_id": {
+          "name": "industry_sector_id",
+          "type": "bigint",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "is_active": {
+          "name": "is_active",
+          "type": "char(1)",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "'Y'"
+        },
+        "created_at": {
+          "name": "created_at",
+          "type": "timestamp with time zone",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "now()"
+        },
+        "created_by": {
+          "name": "created_by",
+          "type": "varchar(100)",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "'SYSTEM'"
+        },
+        "updated_at": {
+          "name": "updated_at",
+          "type": "timestamp with time zone",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "now()"
+        },
+        "updated_by": {
+          "name": "updated_by",
+          "type": "varchar(100)",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "'SYSTEM'"
+        }
+      },
+      "indexes": {
+        "cat_db_connector_idx": {
+          "name": "cat_db_connector_idx",
+          "columns": [
+            {
+              "expression": "connector_id",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            }
+          ],
+          "isUnique": false,
+          "concurrently": false,
+          "method": "btree",
+          "with": {}
+        },
+        "cat_db_connector_name_uniq": {
+          "name": "cat_db_connector_name_uniq",
+          "columns": [
+            {
+              "expression": "connector_id",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            },
+            {
+              "expression": "database_name",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            }
+          ],
+          "isUnique": true,
+          "concurrently": false,
+          "method": "btree",
+          "with": {}
+        },
+        "cat_db_sector_idx": {
+          "name": "cat_db_sector_idx",
+          "columns": [
+            {
+              "expression": "industry_sector_id",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            }
+          ],
+          "isUnique": false,
+          "concurrently": false,
+          "method": "btree",
+          "with": {}
+        }
+      },
+      "foreignKeys": {
+        "ask_catalog_database_connector_id_ask_connector_connector_id_fk": {
+          "name": "ask_catalog_database_connector_id_ask_connector_connector_id_fk",
+          "tableFrom": "ask_catalog_database",
+          "tableTo": "ask_connector",
+          "schemaTo": "ask",
+          "columnsFrom": [
+            "connector_id"
+          ],
+          "columnsTo": [
+            "connector_id"
+          ],
+          "onDelete": "no action",
+          "onUpdate": "no action"
+        },
+        "ask_catalog_database_industry_sector_id_ask_industry_sector_industry_sector_id_fk": {
+          "name": "ask_catalog_database_industry_sector_id_ask_industry_sector_industry_sector_id_fk",
+          "tableFrom": "ask_catalog_database",
+          "tableTo": "ask_industry_sector",
+          "schemaTo": "ask",
+          "columnsFrom": [
+            "industry_sector_id"
+          ],
+          "columnsTo": [
+            "industry_sector_id"
+          ],
+          "onDelete": "no action",
+          "onUpdate": "no action"
+        }
+      },
+      "compositePrimaryKeys": {},
+      "uniqueConstraints": {},
+      "policies": {},
+      "checkConstraints": {},
+      "isRLSEnabled": false
+    },
+    "ask.ask_catalog_fk_ref": {
+      "name": "ask_catalog_fk_ref",
+      "schema": "ask",
+      "columns": {
+        "catalog_fk_ref_id": {
+          "name": "catalog_fk_ref_id",
+          "type": "bigserial",
+          "primaryKey": true,
+          "notNull": true
+        },
+        "catalog_constraint_id": {
+          "name": "catalog_constraint_id",
+          "type": "bigint",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "ref_catalog_constraint_id": {
+          "name": "ref_catalog_constraint_id",
+          "type": "bigint",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "on_delete": {
+          "name": "on_delete",
+          "type": "varchar(20)",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "'NO ACTION'"
+        },
+        "on_update": {
+          "name": "on_update",
+          "type": "varchar(20)",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "'NO ACTION'"
+        },
+        "match_type": {
+          "name": "match_type",
+          "type": "varchar(10)",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "'SIMPLE'"
+        },
+        "created_at": {
+          "name": "created_at",
+          "type": "timestamp with time zone",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "now()"
+        },
+        "created_by": {
+          "name": "created_by",
+          "type": "varchar(100)",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "'SYSTEM'"
+        },
+        "updated_at": {
+          "name": "updated_at",
+          "type": "timestamp with time zone",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "now()"
+        },
+        "updated_by": {
+          "name": "updated_by",
+          "type": "varchar(100)",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "'SYSTEM'"
+        }
+      },
+      "indexes": {
+        "cat_fk_ref_constraint_uniq": {
+          "name": "cat_fk_ref_constraint_uniq",
+          "columns": [
+            {
+              "expression": "catalog_constraint_id",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            }
+          ],
+          "isUnique": true,
+          "concurrently": false,
+          "method": "btree",
+          "with": {}
+        },
+        "cat_fk_ref_parent_idx": {
+          "name": "cat_fk_ref_parent_idx",
+          "columns": [
+            {
+              "expression": "ref_catalog_constraint_id",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            }
+          ],
+          "isUnique": false,
+          "concurrently": false,
+          "method": "btree",
+          "with": {}
+        }
+      },
+      "foreignKeys": {
+        "ask_catalog_fk_ref_catalog_constraint_id_ask_catalog_constraint_catalog_constraint_id_fk": {
+          "name": "ask_catalog_fk_ref_catalog_constraint_id_ask_catalog_constraint_catalog_constraint_id_fk",
+          "tableFrom": "ask_catalog_fk_ref",
+          "tableTo": "ask_catalog_constraint",
+          "schemaTo": "ask",
+          "columnsFrom": [
+            "catalog_constraint_id"
+          ],
+          "columnsTo": [
+            "catalog_constraint_id"
+          ],
+          "onDelete": "no action",
+          "onUpdate": "no action"
+        },
+        "ask_catalog_fk_ref_ref_catalog_constraint_id_ask_catalog_constraint_catalog_constraint_id_fk": {
+          "name": "ask_catalog_fk_ref_ref_catalog_constraint_id_ask_catalog_constraint_catalog_constraint_id_fk",
+          "tableFrom": "ask_catalog_fk_ref",
+          "tableTo": "ask_catalog_constraint",
+          "schemaTo": "ask",
+          "columnsFrom": [
+            "ref_catalog_constraint_id"
+          ],
+          "columnsTo": [
+            "catalog_constraint_id"
+          ],
+          "onDelete": "no action",
+          "onUpdate": "no action"
+        }
+      },
+      "compositePrimaryKeys": {},
+      "uniqueConstraints": {},
+      "policies": {},
+      "checkConstraints": {},
+      "isRLSEnabled": false
+    },
+    "ask.ask_catalog_idx_col": {
+      "name": "ask_catalog_idx_col",
+      "schema": "ask",
+      "columns": {
+        "catalog_idx_col_id": {
+          "name": "catalog_idx_col_id",
+          "type": "bigserial",
+          "primaryKey": true,
+          "notNull": true
+        },
+        "catalog_index_id": {
+          "name": "catalog_index_id",
+          "type": "bigint",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "catalog_column_id": {
+          "name": "catalog_column_id",
+          "type": "bigint",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "ordinal_position": {
+          "name": "ordinal_position",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "created_at": {
+          "name": "created_at",
+          "type": "timestamp with time zone",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "now()"
+        },
+        "created_by": {
+          "name": "created_by",
+          "type": "varchar(100)",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "'SYSTEM'"
+        },
+        "updated_at": {
+          "name": "updated_at",
+          "type": "timestamp with time zone",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "now()"
+        },
+        "updated_by": {
+          "name": "updated_by",
+          "type": "varchar(100)",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "'SYSTEM'"
+        }
+      },
+      "indexes": {
+        "cat_idx_col_index_idx": {
+          "name": "cat_idx_col_index_idx",
+          "columns": [
+            {
+              "expression": "catalog_index_id",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            }
+          ],
+          "isUnique": false,
+          "concurrently": false,
+          "method": "btree",
+          "with": {}
+        },
+        "cat_idx_col_column_idx": {
+          "name": "cat_idx_col_column_idx",
+          "columns": [
+            {
+              "expression": "catalog_column_id",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            }
+          ],
+          "isUnique": false,
+          "concurrently": false,
+          "method": "btree",
+          "with": {}
+        }
+      },
+      "foreignKeys": {
+        "ask_catalog_idx_col_catalog_index_id_ask_catalog_index_catalog_index_id_fk": {
+          "name": "ask_catalog_idx_col_catalog_index_id_ask_catalog_index_catalog_index_id_fk",
+          "tableFrom": "ask_catalog_idx_col",
+          "tableTo": "ask_catalog_index",
+          "schemaTo": "ask",
+          "columnsFrom": [
+            "catalog_index_id"
+          ],
+          "columnsTo": [
+            "catalog_index_id"
+          ],
+          "onDelete": "no action",
+          "onUpdate": "no action"
+        },
+        "ask_catalog_idx_col_catalog_column_id_ask_catalog_column_catalog_column_id_fk": {
+          "name": "ask_catalog_idx_col_catalog_column_id_ask_catalog_column_catalog_column_id_fk",
+          "tableFrom": "ask_catalog_idx_col",
+          "tableTo": "ask_catalog_column",
+          "schemaTo": "ask",
+          "columnsFrom": [
+            "catalog_column_id"
+          ],
+          "columnsTo": [
+            "catalog_column_id"
+          ],
+          "onDelete": "no action",
+          "onUpdate": "no action"
+        }
+      },
+      "compositePrimaryKeys": {},
+      "uniqueConstraints": {},
+      "policies": {},
+      "checkConstraints": {},
+      "isRLSEnabled": false
+    },
+    "ask.ask_catalog_index": {
+      "name": "ask_catalog_index",
+      "schema": "ask",
+      "columns": {
+        "catalog_index_id": {
+          "name": "catalog_index_id",
+          "type": "bigserial",
+          "primaryKey": true,
+          "notNull": true
+        },
+        "catalog_table_id": {
+          "name": "catalog_table_id",
+          "type": "bigint",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "index_name": {
+          "name": "index_name",
+          "type": "varchar(255)",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "is_unique": {
+          "name": "is_unique",
+          "type": "char(1)",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "'N'"
+        },
+        "created_at": {
+          "name": "created_at",
+          "type": "timestamp with time zone",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "now()"
+        },
+        "created_by": {
+          "name": "created_by",
+          "type": "varchar(100)",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "'SYSTEM'"
+        },
+        "updated_at": {
+          "name": "updated_at",
+          "type": "timestamp with time zone",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "now()"
+        },
+        "updated_by": {
+          "name": "updated_by",
+          "type": "varchar(100)",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "'SYSTEM'"
+        }
+      },
+      "indexes": {
+        "cat_idx_table_idx": {
+          "name": "cat_idx_table_idx",
+          "columns": [
+            {
+              "expression": "catalog_table_id",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            }
+          ],
+          "isUnique": false,
+          "concurrently": false,
+          "method": "btree",
+          "with": {}
+        },
+        "cat_idx_table_name_uniq": {
+          "name": "cat_idx_table_name_uniq",
+          "columns": [
+            {
+              "expression": "catalog_table_id",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            },
+            {
+              "expression": "index_name",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            }
+          ],
+          "isUnique": true,
+          "concurrently": false,
+          "method": "btree",
+          "with": {}
+        }
+      },
+      "foreignKeys": {
+        "ask_catalog_index_catalog_table_id_ask_catalog_table_catalog_table_id_fk": {
+          "name": "ask_catalog_index_catalog_table_id_ask_catalog_table_catalog_table_id_fk",
+          "tableFrom": "ask_catalog_index",
+          "tableTo": "ask_catalog_table",
+          "schemaTo": "ask",
+          "columnsFrom": [
+            "catalog_table_id"
+          ],
+          "columnsTo": [
+            "catalog_table_id"
+          ],
+          "onDelete": "no action",
+          "onUpdate": "no action"
+        }
+      },
+      "compositePrimaryKeys": {},
+      "uniqueConstraints": {},
+      "policies": {},
+      "checkConstraints": {},
+      "isRLSEnabled": false
+    },
+    "ask.ask_catalog_partition": {
+      "name": "ask_catalog_partition",
+      "schema": "ask",
+      "columns": {
+        "catalog_partition_id": {
+          "name": "catalog_partition_id",
+          "type": "bigserial",
+          "primaryKey": true,
+          "notNull": true
+        },
+        "catalog_table_id": {
+          "name": "catalog_table_id",
+          "type": "bigint",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "partition_field": {
+          "name": "partition_field",
+          "type": "varchar(255)",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "partition_type": {
+          "name": "partition_type",
+          "type": "varchar(50)",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "num_partitions": {
+          "name": "num_partitions",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "expiration_ms": {
+          "name": "expiration_ms",
+          "type": "bigint",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "require_partition_filter": {
+          "name": "require_partition_filter",
+          "type": "char(1)",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "'N'"
+        },
+        "created_at": {
+          "name": "created_at",
+          "type": "timestamp with time zone",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "now()"
+        },
+        "created_by": {
+          "name": "created_by",
+          "type": "varchar(100)",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "'SYSTEM'"
+        },
+        "updated_at": {
+          "name": "updated_at",
+          "type": "timestamp with time zone",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "now()"
+        },
+        "updated_by": {
+          "name": "updated_by",
+          "type": "varchar(100)",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "'SYSTEM'"
+        }
+      },
+      "indexes": {
+        "cat_partition_table_uniq": {
+          "name": "cat_partition_table_uniq",
+          "columns": [
+            {
+              "expression": "catalog_table_id",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            }
+          ],
+          "isUnique": true,
+          "concurrently": false,
+          "method": "btree",
+          "with": {}
+        }
+      },
+      "foreignKeys": {
+        "ask_catalog_partition_catalog_table_id_ask_catalog_table_catalog_table_id_fk": {
+          "name": "ask_catalog_partition_catalog_table_id_ask_catalog_table_catalog_table_id_fk",
+          "tableFrom": "ask_catalog_partition",
+          "tableTo": "ask_catalog_table",
+          "schemaTo": "ask",
+          "columnsFrom": [
+            "catalog_table_id"
+          ],
+          "columnsTo": [
+            "catalog_table_id"
+          ],
+          "onDelete": "no action",
+          "onUpdate": "no action"
+        }
+      },
+      "compositePrimaryKeys": {},
+      "uniqueConstraints": {},
+      "policies": {},
+      "checkConstraints": {},
+      "isRLSEnabled": false
+    },
+    "ask.ask_catalog_refresh_log": {
+      "name": "ask_catalog_refresh_log",
+      "schema": "ask",
+      "columns": {
+        "catalog_refresh_log_id": {
+          "name": "catalog_refresh_log_id",
+          "type": "bigserial",
+          "primaryKey": true,
+          "notNull": true
+        },
+        "connector_id": {
+          "name": "connector_id",
+          "type": "bigint",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "refresh_status": {
+          "name": "refresh_status",
+          "type": "varchar(20)",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "started_at": {
+          "name": "started_at",
+          "type": "timestamp with time zone",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "now()"
+        },
+        "completed_at": {
+          "name": "completed_at",
+          "type": "timestamp with time zone",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "duration_ms": {
+          "name": "duration_ms",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "schemas_found": {
+          "name": "schemas_found",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "tables_found": {
+          "name": "tables_found",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "views_found": {
+          "name": "views_found",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "columns_found": {
+          "name": "columns_found",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "fks_found": {
+          "name": "fks_found",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "indexes_found": {
+          "name": "indexes_found",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "tables_added": {
+          "name": "tables_added",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "tables_removed": {
+          "name": "tables_removed",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "columns_added": {
+          "name": "columns_added",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "columns_removed": {
+          "name": "columns_removed",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "columns_modified": {
+          "name": "columns_modified",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "error_message": {
+          "name": "error_message",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "triggered_by": {
+          "name": "triggered_by",
+          "type": "varchar(100)",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "'SCHEDULER'"
+        },
+        "created_at": {
+          "name": "created_at",
+          "type": "timestamp with time zone",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "now()"
+        },
+        "created_by": {
+          "name": "created_by",
+          "type": "varchar(100)",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "'SYSTEM'"
+        },
+        "updated_at": {
+          "name": "updated_at",
+          "type": "timestamp with time zone",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "now()"
+        },
+        "updated_by": {
+          "name": "updated_by",
+          "type": "varchar(100)",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "'SYSTEM'"
+        }
+      },
+      "indexes": {
+        "cat_refresh_connector_idx": {
+          "name": "cat_refresh_connector_idx",
+          "columns": [
+            {
+              "expression": "connector_id",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            }
+          ],
+          "isUnique": false,
+          "concurrently": false,
+          "method": "btree",
+          "with": {}
+        },
+        "cat_refresh_started_idx": {
+          "name": "cat_refresh_started_idx",
+          "columns": [
+            {
+              "expression": "started_at",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            }
+          ],
+          "isUnique": false,
+          "concurrently": false,
+          "method": "btree",
+          "with": {}
+        }
+      },
+      "foreignKeys": {
+        "ask_catalog_refresh_log_connector_id_ask_connector_connector_id_fk": {
+          "name": "ask_catalog_refresh_log_connector_id_ask_connector_connector_id_fk",
+          "tableFrom": "ask_catalog_refresh_log",
+          "tableTo": "ask_connector",
+          "schemaTo": "ask",
+          "columnsFrom": [
+            "connector_id"
+          ],
+          "columnsTo": [
+            "connector_id"
+          ],
+          "onDelete": "no action",
+          "onUpdate": "no action"
+        }
+      },
+      "compositePrimaryKeys": {},
+      "uniqueConstraints": {},
+      "policies": {},
+      "checkConstraints": {},
+      "isRLSEnabled": false
+    },
+    "ask.ask_catalog_schema": {
+      "name": "ask_catalog_schema",
+      "schema": "ask",
+      "columns": {
+        "catalog_schema_id": {
+          "name": "catalog_schema_id",
+          "type": "bigserial",
+          "primaryKey": true,
+          "notNull": true
+        },
+        "catalog_database_id": {
+          "name": "catalog_database_id",
+          "type": "bigint",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "schema_name": {
+          "name": "schema_name",
+          "type": "varchar(255)",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "is_active": {
+          "name": "is_active",
+          "type": "char(1)",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "'Y'"
+        },
+        "created_at": {
+          "name": "created_at",
+          "type": "timestamp with time zone",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "now()"
+        },
+        "created_by": {
+          "name": "created_by",
+          "type": "varchar(100)",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "'SYSTEM'"
+        },
+        "updated_at": {
+          "name": "updated_at",
+          "type": "timestamp with time zone",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "now()"
+        },
+        "updated_by": {
+          "name": "updated_by",
+          "type": "varchar(100)",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "'SYSTEM'"
+        }
+      },
+      "indexes": {
+        "cat_schema_db_idx": {
+          "name": "cat_schema_db_idx",
+          "columns": [
+            {
+              "expression": "catalog_database_id",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            }
+          ],
+          "isUnique": false,
+          "concurrently": false,
+          "method": "btree",
+          "with": {}
+        },
+        "cat_schema_db_name_uniq": {
+          "name": "cat_schema_db_name_uniq",
+          "columns": [
+            {
+              "expression": "catalog_database_id",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            },
+            {
+              "expression": "schema_name",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            }
+          ],
+          "isUnique": true,
+          "concurrently": false,
+          "method": "btree",
+          "with": {}
+        }
+      },
+      "foreignKeys": {
+        "ask_catalog_schema_catalog_database_id_ask_catalog_database_catalog_database_id_fk": {
+          "name": "ask_catalog_schema_catalog_database_id_ask_catalog_database_catalog_database_id_fk",
+          "tableFrom": "ask_catalog_schema",
+          "tableTo": "ask_catalog_database",
+          "schemaTo": "ask",
+          "columnsFrom": [
+            "catalog_database_id"
+          ],
+          "columnsTo": [
+            "catalog_database_id"
+          ],
+          "onDelete": "no action",
+          "onUpdate": "no action"
+        }
+      },
+      "compositePrimaryKeys": {},
+      "uniqueConstraints": {},
+      "policies": {},
+      "checkConstraints": {},
+      "isRLSEnabled": false
+    },
+    "ask.ask_catalog_table": {
+      "name": "ask_catalog_table",
+      "schema": "ask",
+      "columns": {
+        "catalog_table_id": {
+          "name": "catalog_table_id",
+          "type": "bigserial",
+          "primaryKey": true,
+          "notNull": true
+        },
+        "catalog_schema_id": {
+          "name": "catalog_schema_id",
+          "type": "bigint",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "table_name": {
+          "name": "table_name",
+          "type": "varchar(255)",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "table_type": {
+          "name": "table_type",
+          "type": "varchar(20)",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "detailed_table_type": {
+          "name": "detailed_table_type",
+          "type": "varchar(50)",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "estimated_row_count": {
+          "name": "estimated_row_count",
+          "type": "bigint",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "size_bytes": {
+          "name": "size_bytes",
+          "type": "bigint",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "table_comment": {
+          "name": "table_comment",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "ddl": {
+          "name": "ddl",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "is_sharded": {
+          "name": "is_sharded",
+          "type": "char(1)",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "'N'"
+        },
+        "sharded_base_name": {
+          "name": "sharded_base_name",
+          "type": "varchar(255)",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "snapshot_base_table": {
+          "name": "snapshot_base_table",
+          "type": "varchar(255)",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "is_active": {
+          "name": "is_active",
+          "type": "char(1)",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "'Y'"
+        },
+        "created_at": {
+          "name": "created_at",
+          "type": "timestamp with time zone",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "now()"
+        },
+        "created_by": {
+          "name": "created_by",
+          "type": "varchar(100)",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "'SYSTEM'"
+        },
+        "updated_at": {
+          "name": "updated_at",
+          "type": "timestamp with time zone",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "now()"
+        },
+        "updated_by": {
+          "name": "updated_by",
+          "type": "varchar(100)",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "'SYSTEM'"
+        }
+      },
+      "indexes": {
+        "cat_table_schema_idx": {
+          "name": "cat_table_schema_idx",
+          "columns": [
+            {
+              "expression": "catalog_schema_id",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            }
+          ],
+          "isUnique": false,
+          "concurrently": false,
+          "method": "btree",
+          "with": {}
+        },
+        "cat_table_schema_name_uniq": {
+          "name": "cat_table_schema_name_uniq",
+          "columns": [
+            {
+              "expression": "catalog_schema_id",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            },
+            {
+              "expression": "table_name",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            }
+          ],
+          "isUnique": true,
+          "concurrently": false,
+          "method": "btree",
+          "with": {}
+        },
+        "cat_table_name_idx": {
+          "name": "cat_table_name_idx",
+          "columns": [
+            {
+              "expression": "table_name",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            }
+          ],
+          "isUnique": false,
+          "concurrently": false,
+          "method": "btree",
+          "with": {}
+        },
+        "cat_table_type_idx": {
+          "name": "cat_table_type_idx",
+          "columns": [
+            {
+              "expression": "table_type",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            }
+          ],
+          "isUnique": false,
+          "concurrently": false,
+          "method": "btree",
+          "with": {}
+        }
+      },
+      "foreignKeys": {
+        "ask_catalog_table_catalog_schema_id_ask_catalog_schema_catalog_schema_id_fk": {
+          "name": "ask_catalog_table_catalog_schema_id_ask_catalog_schema_catalog_schema_id_fk",
+          "tableFrom": "ask_catalog_table",
+          "tableTo": "ask_catalog_schema",
+          "schemaTo": "ask",
+          "columnsFrom": [
+            "catalog_schema_id"
+          ],
+          "columnsTo": [
+            "catalog_schema_id"
+          ],
+          "onDelete": "no action",
+          "onUpdate": "no action"
+        }
+      },
+      "compositePrimaryKeys": {},
+      "uniqueConstraints": {},
+      "policies": {},
+      "checkConstraints": {},
+      "isRLSEnabled": false
+    },
+    "ask.ask_catalog_table_tag": {
+      "name": "ask_catalog_table_tag",
+      "schema": "ask",
+      "columns": {
+        "catalog_table_tag_id": {
+          "name": "catalog_table_tag_id",
+          "type": "bigserial",
+          "primaryKey": true,
+          "notNull": true
+        },
+        "catalog_table_id": {
+          "name": "catalog_table_id",
+          "type": "bigint",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "tag_key": {
+          "name": "tag_key",
+          "type": "varchar(255)",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "tag_value": {
+          "name": "tag_value",
+          "type": "varchar(1000)",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "created_at": {
+          "name": "created_at",
+          "type": "timestamp with time zone",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "now()"
+        },
+        "created_by": {
+          "name": "created_by",
+          "type": "varchar(100)",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "'SYSTEM'"
+        },
+        "updated_at": {
+          "name": "updated_at",
+          "type": "timestamp with time zone",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "now()"
+        },
+        "updated_by": {
+          "name": "updated_by",
+          "type": "varchar(100)",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "'SYSTEM'"
+        }
+      },
+      "indexes": {
+        "cat_tag_table_idx": {
+          "name": "cat_tag_table_idx",
+          "columns": [
+            {
+              "expression": "catalog_table_id",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            }
+          ],
+          "isUnique": false,
+          "concurrently": false,
+          "method": "btree",
+          "with": {}
+        },
+        "cat_tag_table_key_uniq": {
+          "name": "cat_tag_table_key_uniq",
+          "columns": [
+            {
+              "expression": "catalog_table_id",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            },
+            {
+              "expression": "tag_key",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            }
+          ],
+          "isUnique": true,
+          "concurrently": false,
+          "method": "btree",
+          "with": {}
+        },
+        "cat_tag_key_idx": {
+          "name": "cat_tag_key_idx",
+          "columns": [
+            {
+              "expression": "tag_key",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            }
+          ],
+          "isUnique": false,
+          "concurrently": false,
+          "method": "btree",
+          "with": {}
+        }
+      },
+      "foreignKeys": {
+        "ask_catalog_table_tag_catalog_table_id_ask_catalog_table_catalog_table_id_fk": {
+          "name": "ask_catalog_table_tag_catalog_table_id_ask_catalog_table_catalog_table_id_fk",
+          "tableFrom": "ask_catalog_table_tag",
+          "tableTo": "ask_catalog_table",
+          "schemaTo": "ask",
+          "columnsFrom": [
+            "catalog_table_id"
+          ],
+          "columnsTo": [
+            "catalog_table_id"
+          ],
+          "onDelete": "no action",
+          "onUpdate": "no action"
+        }
+      },
+      "compositePrimaryKeys": {},
+      "uniqueConstraints": {},
+      "policies": {},
+      "checkConstraints": {},
+      "isRLSEnabled": false
+    },
+    "ask.ask_connector": {
+      "name": "ask_connector",
+      "schema": "ask",
+      "columns": {
+        "connector_id": {
+          "name": "connector_id",
+          "type": "bigserial",
+          "primaryKey": true,
+          "notNull": true
+        },
+        "connector_code": {
+          "name": "connector_code",
+          "type": "varchar(50)",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "connector_name": {
+          "name": "connector_name",
+          "type": "varchar(255)",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "connector_description": {
+          "name": "connector_description",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "connector_type": {
+          "name": "connector_type",
+          "type": "varchar(50)",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "connector_type_id": {
+          "name": "connector_type_id",
+          "type": "bigint",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "connection_config": {
+          "name": "connection_config",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "display_order": {
+          "name": "display_order",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": true,
+          "default": 0
+        },
+        "is_active": {
+          "name": "is_active",
+          "type": "char(1)",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "'Y'"
+        },
+        "created_at": {
+          "name": "created_at",
+          "type": "timestamp with time zone",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "now()"
+        },
+        "created_by": {
+          "name": "created_by",
+          "type": "varchar(100)",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "'SYSTEM'"
+        },
+        "updated_at": {
+          "name": "updated_at",
+          "type": "timestamp with time zone",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "now()"
+        },
+        "updated_by": {
+          "name": "updated_by",
+          "type": "varchar(100)",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "'SYSTEM'"
+        }
+      },
+      "indexes": {},
+      "foreignKeys": {
+        "ask_connector_connector_type_id_ask_connector_type_connector_type_id_fk": {
+          "name": "ask_connector_connector_type_id_ask_connector_type_connector_type_id_fk",
+          "tableFrom": "ask_connector",
+          "tableTo": "ask_connector_type",
+          "schemaTo": "ask",
+          "columnsFrom": [
+            "connector_type_id"
+          ],
+          "columnsTo": [
+            "connector_type_id"
+          ],
+          "onDelete": "no action",
+          "onUpdate": "no action"
+        }
+      },
+      "compositePrimaryKeys": {},
+      "uniqueConstraints": {
+        "ask_connector_connector_code_unique": {
+          "name": "ask_connector_connector_code_unique",
+          "nullsNotDistinct": false,
+          "columns": [
+            "connector_code"
+          ]
+        }
+      },
+      "policies": {},
+      "checkConstraints": {},
+      "isRLSEnabled": false
+    },
+    "ask.ask_connector_type": {
+      "name": "ask_connector_type",
+      "schema": "ask",
+      "columns": {
+        "connector_type_id": {
+          "name": "connector_type_id",
+          "type": "bigserial",
+          "primaryKey": true,
+          "notNull": true
+        },
+        "connector_type_code": {
+          "name": "connector_type_code",
+          "type": "varchar(50)",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "connector_type_name": {
+          "name": "connector_type_name",
+          "type": "varchar(100)",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "sql_dialect": {
+          "name": "sql_dialect",
+          "type": "varchar(50)",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "is_active": {
+          "name": "is_active",
+          "type": "char(1)",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "'Y'"
+        },
+        "created_at": {
+          "name": "created_at",
+          "type": "timestamp with time zone",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "now()"
+        },
+        "created_by": {
+          "name": "created_by",
+          "type": "varchar(100)",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "'SYSTEM'"
+        },
+        "updated_at": {
+          "name": "updated_at",
+          "type": "timestamp with time zone",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "now()"
+        },
+        "updated_by": {
+          "name": "updated_by",
+          "type": "varchar(100)",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "'SYSTEM'"
+        }
+      },
+      "indexes": {},
+      "foreignKeys": {},
+      "compositePrimaryKeys": {},
+      "uniqueConstraints": {
+        "ask_connector_type_connector_type_code_unique": {
+          "name": "ask_connector_type_connector_type_code_unique",
+          "nullsNotDistinct": false,
+          "columns": [
+            "connector_type_code"
+          ]
+        }
+      },
+      "policies": {},
+      "checkConstraints": {},
+      "isRLSEnabled": false
+    },
+    "ask.ask_evt_q": {
+      "name": "ask_evt_q",
+      "schema": "ask",
+      "columns": {
+        "event_queue_id": {
+          "name": "event_queue_id",
+          "type": "bigserial",
+          "primaryKey": true,
+          "notNull": true
+        },
+        "event_type_id": {
+          "name": "event_type_id",
+          "type": "bigint",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "event_status": {
+          "name": "event_status",
+          "type": "varchar(20)",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "'RECEIVED'"
+        },
+        "event_payload": {
+          "name": "event_payload",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "received_at": {
+          "name": "received_at",
+          "type": "timestamp with time zone",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "now()"
+        },
+        "processing_started_at": {
+          "name": "processing_started_at",
+          "type": "timestamp with time zone",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "processed_at": {
+          "name": "processed_at",
+          "type": "timestamp with time zone",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "retry_count": {
+          "name": "retry_count",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": true,
+          "default": 0
+        },
+        "next_retry_at": {
+          "name": "next_retry_at",
+          "type": "timestamp with time zone",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "error_message": {
+          "name": "error_message",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "processing_message": {
+          "name": "processing_message",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "parent_event_queue_id": {
+          "name": "parent_event_queue_id",
+          "type": "bigint",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "created_at": {
+          "name": "created_at",
+          "type": "timestamp with time zone",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "now()"
+        },
+        "created_by": {
+          "name": "created_by",
+          "type": "varchar(100)",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "'SYSTEM'"
+        },
+        "updated_at": {
+          "name": "updated_at",
+          "type": "timestamp with time zone",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "now()"
+        },
+        "updated_by": {
+          "name": "updated_by",
+          "type": "varchar(100)",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "'SYSTEM'"
+        }
+      },
+      "indexes": {
+        "evt_q_status_retry_idx": {
+          "name": "evt_q_status_retry_idx",
+          "columns": [
+            {
+              "expression": "event_status",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            },
+            {
+              "expression": "next_retry_at",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            }
+          ],
+          "isUnique": false,
+          "concurrently": false,
+          "method": "btree",
+          "with": {}
+        },
+        "evt_q_type_idx": {
+          "name": "evt_q_type_idx",
+          "columns": [
+            {
+              "expression": "event_type_id",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            }
+          ],
+          "isUnique": false,
+          "concurrently": false,
+          "method": "btree",
+          "with": {}
+        },
+        "evt_q_parent_idx": {
+          "name": "evt_q_parent_idx",
+          "columns": [
+            {
+              "expression": "parent_event_queue_id",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            }
+          ],
+          "isUnique": false,
+          "concurrently": false,
+          "method": "btree",
+          "with": {}
+        }
+      },
+      "foreignKeys": {
+        "ask_evt_q_event_type_id_ask_evt_typ_event_type_id_fk": {
+          "name": "ask_evt_q_event_type_id_ask_evt_typ_event_type_id_fk",
+          "tableFrom": "ask_evt_q",
+          "tableTo": "ask_evt_typ",
+          "schemaTo": "ask",
+          "columnsFrom": [
+            "event_type_id"
+          ],
+          "columnsTo": [
+            "event_type_id"
+          ],
+          "onDelete": "no action",
+          "onUpdate": "no action"
+        }
+      },
+      "compositePrimaryKeys": {},
+      "uniqueConstraints": {},
+      "policies": {},
+      "checkConstraints": {},
+      "isRLSEnabled": false
+    },
+    "ask.ask_evt_q_arch": {
+      "name": "ask_evt_q_arch",
+      "schema": "ask",
+      "columns": {
+        "event_queue_id": {
+          "name": "event_queue_id",
+          "type": "bigserial",
+          "primaryKey": true,
+          "notNull": true
+        },
+        "event_type_id": {
+          "name": "event_type_id",
+          "type": "bigint",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "event_status": {
+          "name": "event_status",
+          "type": "varchar(20)",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "event_payload": {
+          "name": "event_payload",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "received_at": {
+          "name": "received_at",
+          "type": "timestamp with time zone",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "processing_started_at": {
+          "name": "processing_started_at",
+          "type": "timestamp with time zone",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "processed_at": {
+          "name": "processed_at",
+          "type": "timestamp with time zone",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "retry_count": {
+          "name": "retry_count",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": true,
+          "default": 0
+        },
+        "next_retry_at": {
+          "name": "next_retry_at",
+          "type": "timestamp with time zone",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "error_message": {
+          "name": "error_message",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "processing_message": {
+          "name": "processing_message",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "parent_event_queue_id": {
+          "name": "parent_event_queue_id",
+          "type": "bigint",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "archived_at": {
+          "name": "archived_at",
+          "type": "timestamp with time zone",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "now()"
+        },
+        "created_at": {
+          "name": "created_at",
+          "type": "timestamp with time zone",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "now()"
+        },
+        "created_by": {
+          "name": "created_by",
+          "type": "varchar(100)",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "'SYSTEM'"
+        },
+        "updated_at": {
+          "name": "updated_at",
+          "type": "timestamp with time zone",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "now()"
+        },
+        "updated_by": {
+          "name": "updated_by",
+          "type": "varchar(100)",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "'SYSTEM'"
+        }
+      },
+      "indexes": {
+        "evt_q_arch_type_idx": {
+          "name": "evt_q_arch_type_idx",
+          "columns": [
+            {
+              "expression": "event_type_id",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            }
+          ],
+          "isUnique": false,
+          "concurrently": false,
+          "method": "btree",
+          "with": {}
+        },
+        "evt_q_arch_status_idx": {
+          "name": "evt_q_arch_status_idx",
+          "columns": [
+            {
+              "expression": "event_status",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            }
+          ],
+          "isUnique": false,
+          "concurrently": false,
+          "method": "btree",
+          "with": {}
+        },
+        "evt_q_arch_archived_idx": {
+          "name": "evt_q_arch_archived_idx",
+          "columns": [
+            {
+              "expression": "archived_at",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            }
+          ],
+          "isUnique": false,
+          "concurrently": false,
+          "method": "btree",
+          "with": {}
+        }
+      },
+      "foreignKeys": {},
+      "compositePrimaryKeys": {},
+      "uniqueConstraints": {},
+      "policies": {},
+      "checkConstraints": {},
+      "isRLSEnabled": false
+    },
+    "ask.ask_evt_sts": {
+      "name": "ask_evt_sts",
+      "schema": "ask",
+      "columns": {
+        "event_status_id": {
+          "name": "event_status_id",
+          "type": "bigserial",
+          "primaryKey": true,
+          "notNull": true
+        },
+        "event_status_code": {
+          "name": "event_status_code",
+          "type": "varchar(20)",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "event_status_name": {
+          "name": "event_status_name",
+          "type": "varchar(100)",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "sort_order": {
+          "name": "sort_order",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": true,
+          "default": 0
+        },
+        "is_active": {
+          "name": "is_active",
+          "type": "char(1)",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "'Y'"
+        },
+        "created_at": {
+          "name": "created_at",
+          "type": "timestamp with time zone",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "now()"
+        },
+        "created_by": {
+          "name": "created_by",
+          "type": "varchar(100)",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "'SYSTEM'"
+        },
+        "updated_at": {
+          "name": "updated_at",
+          "type": "timestamp with time zone",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "now()"
+        },
+        "updated_by": {
+          "name": "updated_by",
+          "type": "varchar(100)",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "'SYSTEM'"
+        }
+      },
+      "indexes": {},
+      "foreignKeys": {},
+      "compositePrimaryKeys": {},
+      "uniqueConstraints": {
+        "ask_evt_sts_event_status_code_unique": {
+          "name": "ask_evt_sts_event_status_code_unique",
+          "nullsNotDistinct": false,
+          "columns": [
+            "event_status_code"
+          ]
+        }
+      },
+      "policies": {},
+      "checkConstraints": {},
+      "isRLSEnabled": false
+    },
+    "ask.ask_evt_typ": {
+      "name": "ask_evt_typ",
+      "schema": "ask",
+      "columns": {
+        "event_type_id": {
+          "name": "event_type_id",
+          "type": "bigserial",
+          "primaryKey": true,
+          "notNull": true
+        },
+        "event_type_code": {
+          "name": "event_type_code",
+          "type": "varchar(50)",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "event_type_name": {
+          "name": "event_type_name",
+          "type": "varchar(255)",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "event_type_description": {
+          "name": "event_type_description",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "max_retry_count": {
+          "name": "max_retry_count",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": true,
+          "default": 3
+        },
+        "is_active": {
+          "name": "is_active",
+          "type": "char(1)",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "'Y'"
+        },
+        "created_at": {
+          "name": "created_at",
+          "type": "timestamp with time zone",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "now()"
+        },
+        "created_by": {
+          "name": "created_by",
+          "type": "varchar(100)",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "'SYSTEM'"
+        },
+        "updated_at": {
+          "name": "updated_at",
+          "type": "timestamp with time zone",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "now()"
+        },
+        "updated_by": {
+          "name": "updated_by",
+          "type": "varchar(100)",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "'SYSTEM'"
+        }
+      },
+      "indexes": {},
+      "foreignKeys": {},
+      "compositePrimaryKeys": {},
+      "uniqueConstraints": {
+        "ask_evt_typ_event_type_code_unique": {
+          "name": "ask_evt_typ_event_type_code_unique",
+          "nullsNotDistinct": false,
+          "columns": [
+            "event_type_code"
+          ]
+        }
+      },
+      "policies": {},
+      "checkConstraints": {},
+      "isRLSEnabled": false
+    },
+    "ask.ask_industry_sector": {
+      "name": "ask_industry_sector",
+      "schema": "ask",
+      "columns": {
+        "industry_sector_id": {
+          "name": "industry_sector_id",
+          "type": "bigserial",
+          "primaryKey": true,
+          "notNull": true
+        },
+        "sector_code": {
+          "name": "sector_code",
+          "type": "varchar(50)",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "sector_name": {
+          "name": "sector_name",
+          "type": "varchar(255)",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "sector_description": {
+          "name": "sector_description",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "sort_order": {
+          "name": "sort_order",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": true,
+          "default": 0
+        },
+        "is_active": {
+          "name": "is_active",
+          "type": "char(1)",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "'Y'"
+        },
+        "created_at": {
+          "name": "created_at",
+          "type": "timestamp with time zone",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "now()"
+        },
+        "created_by": {
+          "name": "created_by",
+          "type": "varchar(100)",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "'SYSTEM'"
+        },
+        "updated_at": {
+          "name": "updated_at",
+          "type": "timestamp with time zone",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "now()"
+        },
+        "updated_by": {
+          "name": "updated_by",
+          "type": "varchar(100)",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "'SYSTEM'"
+        }
+      },
+      "indexes": {},
+      "foreignKeys": {},
+      "compositePrimaryKeys": {},
+      "uniqueConstraints": {
+        "ask_industry_sector_sector_code_unique": {
+          "name": "ask_industry_sector_sector_code_unique",
+          "nullsNotDistinct": false,
+          "columns": [
+            "sector_code"
+          ]
+        }
+      },
+      "policies": {},
+      "checkConstraints": {},
+      "isRLSEnabled": false
+    },
+    "ask.ask_query_log": {
+      "name": "ask_query_log",
+      "schema": "ask",
+      "columns": {
+        "query_log_id": {
+          "name": "query_log_id",
+          "type": "bigserial",
+          "primaryKey": true,
+          "notNull": true
+        },
+        "connector_id": {
+          "name": "connector_id",
+          "type": "bigint",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "question": {
+          "name": "question",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "generated_sql": {
+          "name": "generated_sql",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "explanation": {
+          "name": "explanation",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "success": {
+          "name": "success",
+          "type": "char(1)",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "'Y'"
+        },
+        "error_message": {
+          "name": "error_message",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "row_count": {
+          "name": "row_count",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "execution_time_ms": {
+          "name": "execution_time_ms",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "total_time_ms": {
+          "name": "total_time_ms",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "retry_count": {
+          "name": "retry_count",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": true,
+          "default": 0
+        },
+        "prompt_tokens": {
+          "name": "prompt_tokens",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "completion_tokens": {
+          "name": "completion_tokens",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "estimated_cost": {
+          "name": "estimated_cost",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "user_id": {
+          "name": "user_id",
+          "type": "varchar(100)",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "user_feedback": {
+          "name": "user_feedback",
+          "type": "char(1)",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "created_at": {
+          "name": "created_at",
+          "type": "timestamp with time zone",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "now()"
+        },
+        "created_by": {
+          "name": "created_by",
+          "type": "varchar(100)",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "'SYSTEM'"
+        },
+        "updated_at": {
+          "name": "updated_at",
+          "type": "timestamp with time zone",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "now()"
+        },
+        "updated_by": {
+          "name": "updated_by",
+          "type": "varchar(100)",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "'SYSTEM'"
+        }
+      },
+      "indexes": {
+        "query_log_connector_idx": {
+          "name": "query_log_connector_idx",
+          "columns": [
+            {
+              "expression": "connector_id",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            }
+          ],
+          "isUnique": false,
+          "concurrently": false,
+          "method": "btree",
+          "with": {}
+        },
+        "query_log_created_idx": {
+          "name": "query_log_created_idx",
+          "columns": [
+            {
+              "expression": "created_at",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            }
+          ],
+          "isUnique": false,
+          "concurrently": false,
+          "method": "btree",
+          "with": {}
+        },
+        "query_log_user_idx": {
+          "name": "query_log_user_idx",
+          "columns": [
+            {
+              "expression": "user_id",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            }
+          ],
+          "isUnique": false,
+          "concurrently": false,
+          "method": "btree",
+          "with": {}
+        }
+      },
+      "foreignKeys": {
+        "ask_query_log_connector_id_ask_connector_connector_id_fk": {
+          "name": "ask_query_log_connector_id_ask_connector_connector_id_fk",
+          "tableFrom": "ask_query_log",
+          "tableTo": "ask_connector",
+          "schemaTo": "ask",
+          "columnsFrom": [
+            "connector_id"
+          ],
+          "columnsTo": [
+            "connector_id"
+          ],
+          "onDelete": "no action",
+          "onUpdate": "no action"
+        }
+      },
+      "compositePrimaryKeys": {},
+      "uniqueConstraints": {},
+      "policies": {},
+      "checkConstraints": {},
+      "isRLSEnabled": false
+    },
+    "ask.ask_sched_job": {
+      "name": "ask_sched_job",
+      "schema": "ask",
+      "columns": {
+        "scheduler_job_id": {
+          "name": "scheduler_job_id",
+          "type": "bigserial",
+          "primaryKey": true,
+          "notNull": true
+        },
+        "scheduler_job_code": {
+          "name": "scheduler_job_code",
+          "type": "varchar(50)",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "scheduler_job_name": {
+          "name": "scheduler_job_name",
+          "type": "varchar(255)",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "scheduler_job_description": {
+          "name": "scheduler_job_description",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "scheduler_job_group_id": {
+          "name": "scheduler_job_group_id",
+          "type": "bigint",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "interval_seconds": {
+          "name": "interval_seconds",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "timeout_seconds": {
+          "name": "timeout_seconds",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": true,
+          "default": 300
+        },
+        "is_enabled": {
+          "name": "is_enabled",
+          "type": "char(1)",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "'Y'"
+        },
+        "next_run_at": {
+          "name": "next_run_at",
+          "type": "timestamp with time zone",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "job_module_path": {
+          "name": "job_module_path",
+          "type": "varchar(500)",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "sort_order": {
+          "name": "sort_order",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": true,
+          "default": 0
+        },
+        "created_at": {
+          "name": "created_at",
+          "type": "timestamp with time zone",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "now()"
+        },
+        "created_by": {
+          "name": "created_by",
+          "type": "varchar(100)",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "'SYSTEM'"
+        },
+        "updated_at": {
+          "name": "updated_at",
+          "type": "timestamp with time zone",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "now()"
+        },
+        "updated_by": {
+          "name": "updated_by",
+          "type": "varchar(100)",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "'SYSTEM'"
+        }
+      },
+      "indexes": {
+        "sched_job_enabled_next_idx": {
+          "name": "sched_job_enabled_next_idx",
+          "columns": [
+            {
+              "expression": "is_enabled",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            },
+            {
+              "expression": "next_run_at",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            }
+          ],
+          "isUnique": false,
+          "concurrently": false,
+          "method": "btree",
+          "with": {}
+        }
+      },
+      "foreignKeys": {
+        "ask_sched_job_scheduler_job_group_id_ask_sched_job_grp_scheduler_job_group_id_fk": {
+          "name": "ask_sched_job_scheduler_job_group_id_ask_sched_job_grp_scheduler_job_group_id_fk",
+          "tableFrom": "ask_sched_job",
+          "tableTo": "ask_sched_job_grp",
+          "schemaTo": "ask",
+          "columnsFrom": [
+            "scheduler_job_group_id"
+          ],
+          "columnsTo": [
+            "scheduler_job_group_id"
+          ],
+          "onDelete": "no action",
+          "onUpdate": "no action"
+        }
+      },
+      "compositePrimaryKeys": {},
+      "uniqueConstraints": {
+        "ask_sched_job_scheduler_job_code_unique": {
+          "name": "ask_sched_job_scheduler_job_code_unique",
+          "nullsNotDistinct": false,
+          "columns": [
+            "scheduler_job_code"
+          ]
+        }
+      },
+      "policies": {},
+      "checkConstraints": {},
+      "isRLSEnabled": false
+    },
+    "ask.ask_sched_job_grp": {
+      "name": "ask_sched_job_grp",
+      "schema": "ask",
+      "columns": {
+        "scheduler_job_group_id": {
+          "name": "scheduler_job_group_id",
+          "type": "bigserial",
+          "primaryKey": true,
+          "notNull": true
+        },
+        "scheduler_job_group_code": {
+          "name": "scheduler_job_group_code",
+          "type": "varchar(50)",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "scheduler_job_group_name": {
+          "name": "scheduler_job_group_name",
+          "type": "varchar(255)",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "scheduler_job_group_description": {
+          "name": "scheduler_job_group_description",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "sort_order": {
+          "name": "sort_order",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": true,
+          "default": 0
+        },
+        "is_active": {
+          "name": "is_active",
+          "type": "char(1)",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "'Y'"
+        },
+        "created_at": {
+          "name": "created_at",
+          "type": "timestamp with time zone",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "now()"
+        },
+        "created_by": {
+          "name": "created_by",
+          "type": "varchar(100)",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "'SYSTEM'"
+        },
+        "updated_at": {
+          "name": "updated_at",
+          "type": "timestamp with time zone",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "now()"
+        },
+        "updated_by": {
+          "name": "updated_by",
+          "type": "varchar(100)",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "'SYSTEM'"
+        }
+      },
+      "indexes": {},
+      "foreignKeys": {},
+      "compositePrimaryKeys": {},
+      "uniqueConstraints": {
+        "ask_sched_job_grp_scheduler_job_group_code_unique": {
+          "name": "ask_sched_job_grp_scheduler_job_group_code_unique",
+          "nullsNotDistinct": false,
+          "columns": [
+            "scheduler_job_group_code"
+          ]
+        }
+      },
+      "policies": {},
+      "checkConstraints": {},
+      "isRLSEnabled": false
+    },
+    "ask.ask_sched_job_run": {
+      "name": "ask_sched_job_run",
+      "schema": "ask",
+      "columns": {
+        "scheduler_job_run_id": {
+          "name": "scheduler_job_run_id",
+          "type": "bigserial",
+          "primaryKey": true,
+          "notNull": true
+        },
+        "scheduler_job_id": {
+          "name": "scheduler_job_id",
+          "type": "bigint",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "scheduler_job_status_code": {
+          "name": "scheduler_job_status_code",
+          "type": "varchar(20)",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "started_at": {
+          "name": "started_at",
+          "type": "timestamp with time zone",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "now()"
+        },
+        "completed_at": {
+          "name": "completed_at",
+          "type": "timestamp with time zone",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "duration_ms": {
+          "name": "duration_ms",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "records_processed": {
+          "name": "records_processed",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "output_message": {
+          "name": "output_message",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "error_message": {
+          "name": "error_message",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "triggered_by": {
+          "name": "triggered_by",
+          "type": "varchar(100)",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "'SCHEDULER'"
+        },
+        "created_at": {
+          "name": "created_at",
+          "type": "timestamp with time zone",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "now()"
+        },
+        "created_by": {
+          "name": "created_by",
+          "type": "varchar(100)",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "'SYSTEM'"
+        },
+        "updated_at": {
+          "name": "updated_at",
+          "type": "timestamp with time zone",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "now()"
+        },
+        "updated_by": {
+          "name": "updated_by",
+          "type": "varchar(100)",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "'SYSTEM'"
+        }
+      },
+      "indexes": {
+        "sched_job_run_job_idx": {
+          "name": "sched_job_run_job_idx",
+          "columns": [
+            {
+              "expression": "scheduler_job_id",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            }
+          ],
+          "isUnique": false,
+          "concurrently": false,
+          "method": "btree",
+          "with": {}
+        },
+        "sched_job_run_started_idx": {
+          "name": "sched_job_run_started_idx",
+          "columns": [
+            {
+              "expression": "started_at",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            }
+          ],
+          "isUnique": false,
+          "concurrently": false,
+          "method": "btree",
+          "with": {}
+        }
+      },
+      "foreignKeys": {
+        "ask_sched_job_run_scheduler_job_id_ask_sched_job_scheduler_job_id_fk": {
+          "name": "ask_sched_job_run_scheduler_job_id_ask_sched_job_scheduler_job_id_fk",
+          "tableFrom": "ask_sched_job_run",
+          "tableTo": "ask_sched_job",
+          "schemaTo": "ask",
+          "columnsFrom": [
+            "scheduler_job_id"
+          ],
+          "columnsTo": [
+            "scheduler_job_id"
+          ],
+          "onDelete": "no action",
+          "onUpdate": "no action"
+        }
+      },
+      "compositePrimaryKeys": {},
+      "uniqueConstraints": {},
+      "policies": {},
+      "checkConstraints": {},
+      "isRLSEnabled": false
+    },
+    "ask.ask_sched_job_run_dtl": {
+      "name": "ask_sched_job_run_dtl",
+      "schema": "ask",
+      "columns": {
+        "scheduler_job_run_detail_id": {
+          "name": "scheduler_job_run_detail_id",
+          "type": "bigserial",
+          "primaryKey": true,
+          "notNull": true
+        },
+        "scheduler_job_run_id": {
+          "name": "scheduler_job_run_id",
+          "type": "bigint",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "sequence_number": {
+          "name": "sequence_number",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "log_level": {
+          "name": "log_level",
+          "type": "varchar(10)",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "log_message": {
+          "name": "log_message",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "logged_at": {
+          "name": "logged_at",
+          "type": "timestamp with time zone",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "now()"
+        },
+        "created_at": {
+          "name": "created_at",
+          "type": "timestamp with time zone",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "now()"
+        },
+        "created_by": {
+          "name": "created_by",
+          "type": "varchar(100)",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "'SYSTEM'"
+        },
+        "updated_at": {
+          "name": "updated_at",
+          "type": "timestamp with time zone",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "now()"
+        },
+        "updated_by": {
+          "name": "updated_by",
+          "type": "varchar(100)",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "'SYSTEM'"
+        }
+      },
+      "indexes": {
+        "sched_job_run_dtl_run_idx": {
+          "name": "sched_job_run_dtl_run_idx",
+          "columns": [
+            {
+              "expression": "scheduler_job_run_id",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            }
+          ],
+          "isUnique": false,
+          "concurrently": false,
+          "method": "btree",
+          "with": {}
+        }
+      },
+      "foreignKeys": {
+        "ask_sched_job_run_dtl_scheduler_job_run_id_ask_sched_job_run_scheduler_job_run_id_fk": {
+          "name": "ask_sched_job_run_dtl_scheduler_job_run_id_ask_sched_job_run_scheduler_job_run_id_fk",
+          "tableFrom": "ask_sched_job_run_dtl",
+          "tableTo": "ask_sched_job_run",
+          "schemaTo": "ask",
+          "columnsFrom": [
+            "scheduler_job_run_id"
+          ],
+          "columnsTo": [
+            "scheduler_job_run_id"
+          ],
+          "onDelete": "no action",
+          "onUpdate": "no action"
+        }
+      },
+      "compositePrimaryKeys": {},
+      "uniqueConstraints": {},
+      "policies": {},
+      "checkConstraints": {},
+      "isRLSEnabled": false
+    },
+    "ask.ask_sched_job_sts": {
+      "name": "ask_sched_job_sts",
+      "schema": "ask",
+      "columns": {
+        "scheduler_job_status_id": {
+          "name": "scheduler_job_status_id",
+          "type": "bigserial",
+          "primaryKey": true,
+          "notNull": true
+        },
+        "scheduler_job_status_code": {
+          "name": "scheduler_job_status_code",
+          "type": "varchar(20)",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "scheduler_job_status_name": {
+          "name": "scheduler_job_status_name",
+          "type": "varchar(100)",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "scheduler_job_status_description": {
+          "name": "scheduler_job_status_description",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "sort_order": {
+          "name": "sort_order",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": true,
+          "default": 0
+        },
+        "is_active": {
+          "name": "is_active",
+          "type": "char(1)",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "'Y'"
+        },
+        "created_at": {
+          "name": "created_at",
+          "type": "timestamp with time zone",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "now()"
+        },
+        "created_by": {
+          "name": "created_by",
+          "type": "varchar(100)",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "'SYSTEM'"
+        },
+        "updated_at": {
+          "name": "updated_at",
+          "type": "timestamp with time zone",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "now()"
+        },
+        "updated_by": {
+          "name": "updated_by",
+          "type": "varchar(100)",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "'SYSTEM'"
+        }
+      },
+      "indexes": {},
+      "foreignKeys": {},
+      "compositePrimaryKeys": {},
+      "uniqueConstraints": {
+        "ask_sched_job_sts_scheduler_job_status_code_unique": {
+          "name": "ask_sched_job_sts_scheduler_job_status_code_unique",
+          "nullsNotDistinct": false,
+          "columns": [
+            "scheduler_job_status_code"
+          ]
+        }
+      },
+      "policies": {},
+      "checkConstraints": {},
+      "isRLSEnabled": false
+    },
+    "ask.ask_sql_error_pattern": {
+      "name": "ask_sql_error_pattern",
+      "schema": "ask",
+      "columns": {
+        "sql_error_pattern_id": {
+          "name": "sql_error_pattern_id",
+          "type": "bigserial",
+          "primaryKey": true,
+          "notNull": true
+        },
+        "connector_type_id": {
+          "name": "connector_type_id",
+          "type": "bigint",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "error_pattern": {
+          "name": "error_pattern",
+          "type": "varchar(255)",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "description": {
+          "name": "description",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "example_bad_sql": {
+          "name": "example_bad_sql",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "example_good_sql": {
+          "name": "example_good_sql",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "error_message_sample": {
+          "name": "error_message_sample",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "occurrence_count": {
+          "name": "occurrence_count",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": true,
+          "default": 1
+        },
+        "first_seen_at": {
+          "name": "first_seen_at",
+          "type": "timestamp with time zone",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "now()"
+        },
+        "last_seen_at": {
+          "name": "last_seen_at",
+          "type": "timestamp with time zone",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "now()"
+        },
+        "is_active": {
+          "name": "is_active",
+          "type": "char(1)",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "'Y'"
+        },
+        "created_at": {
+          "name": "created_at",
+          "type": "timestamp with time zone",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "now()"
+        },
+        "created_by": {
+          "name": "created_by",
+          "type": "varchar(100)",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "'SYSTEM'"
+        },
+        "updated_at": {
+          "name": "updated_at",
+          "type": "timestamp with time zone",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "now()"
+        },
+        "updated_by": {
+          "name": "updated_by",
+          "type": "varchar(100)",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "'SYSTEM'"
+        }
+      },
+      "indexes": {
+        "sql_err_pattern_type_pattern_uniq": {
+          "name": "sql_err_pattern_type_pattern_uniq",
+          "columns": [
+            {
+              "expression": "connector_type_id",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            },
+            {
+              "expression": "error_pattern",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            }
+          ],
+          "isUnique": true,
+          "concurrently": false,
+          "method": "btree",
+          "with": {}
+        },
+        "sql_err_pattern_type_idx": {
+          "name": "sql_err_pattern_type_idx",
+          "columns": [
+            {
+              "expression": "connector_type_id",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            }
+          ],
+          "isUnique": false,
+          "concurrently": false,
+          "method": "btree",
+          "with": {}
+        }
+      },
+      "foreignKeys": {
+        "ask_sql_error_pattern_connector_type_id_ask_connector_type_connector_type_id_fk": {
+          "name": "ask_sql_error_pattern_connector_type_id_ask_connector_type_connector_type_id_fk",
+          "tableFrom": "ask_sql_error_pattern",
+          "tableTo": "ask_connector_type",
+          "schemaTo": "ask",
+          "columnsFrom": [
+            "connector_type_id"
+          ],
+          "columnsTo": [
+            "connector_type_id"
+          ],
+          "onDelete": "no action",
+          "onUpdate": "no action"
+        }
+      },
+      "compositePrimaryKeys": {},
+      "uniqueConstraints": {},
+      "policies": {},
+      "checkConstraints": {},
+      "isRLSEnabled": false
+    },
+    "ask.ask_token_usage_daily": {
+      "name": "ask_token_usage_daily",
+      "schema": "ask",
+      "columns": {
+        "token_usage_daily_id": {
+          "name": "token_usage_daily_id",
+          "type": "bigserial",
+          "primaryKey": true,
+          "notNull": true
+        },
+        "usage_date": {
+          "name": "usage_date",
+          "type": "varchar(10)",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "feature": {
+          "name": "feature",
+          "type": "varchar(50)",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "connector_id": {
+          "name": "connector_id",
+          "type": "bigint",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "query_count": {
+          "name": "query_count",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": true,
+          "default": 0
+        },
+        "prompt_tokens": {
+          "name": "prompt_tokens",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": true,
+          "default": 0
+        },
+        "completion_tokens": {
+          "name": "completion_tokens",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": true,
+          "default": 0
+        },
+        "estimated_cost_cents": {
+          "name": "estimated_cost_cents",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": true,
+          "default": 0
+        },
+        "created_at": {
+          "name": "created_at",
+          "type": "timestamp with time zone",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "now()"
+        },
+        "created_by": {
+          "name": "created_by",
+          "type": "varchar(100)",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "'SYSTEM'"
+        },
+        "updated_at": {
+          "name": "updated_at",
+          "type": "timestamp with time zone",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "now()"
+        },
+        "updated_by": {
+          "name": "updated_by",
+          "type": "varchar(100)",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "'SYSTEM'"
+        }
+      },
+      "indexes": {
+        "token_usage_daily_uniq_idx": {
+          "name": "token_usage_daily_uniq_idx",
+          "columns": [
+            {
+              "expression": "usage_date",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            },
+            {
+              "expression": "feature",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            },
+            {
+              "expression": "connector_id",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            }
+          ],
+          "isUnique": true,
+          "concurrently": false,
+          "method": "btree",
+          "with": {}
+        }
+      },
+      "foreignKeys": {
+        "ask_token_usage_daily_connector_id_ask_connector_connector_id_fk": {
+          "name": "ask_token_usage_daily_connector_id_ask_connector_connector_id_fk",
+          "tableFrom": "ask_token_usage_daily",
+          "tableTo": "ask_connector",
+          "schemaTo": "ask",
+          "columnsFrom": [
+            "connector_id"
+          ],
+          "columnsTo": [
+            "connector_id"
+          ],
+          "onDelete": "no action",
+          "onUpdate": "no action"
+        }
+      },
+      "compositePrimaryKeys": {},
+      "uniqueConstraints": {},
+      "policies": {},
+      "checkConstraints": {},
+      "isRLSEnabled": false
+    }
+  },
+  "enums": {},
+  "schemas": {},
+  "sequences": {},
+  "roles": {},
+  "policies": {},
+  "views": {},
+  "_meta": {
+    "columns": {},
+    "schemas": {},
+    "tables": {}
+  }
+}
